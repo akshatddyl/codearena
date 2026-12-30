@@ -1,0 +1,13 @@
+# Help GitHub Linguist classify the project's source files.
+*.cpp linguist-language=C++
+*.hpp linguist-language=C++
+*.ts linguist-language=TypeScript
+*.js linguist-language=JavaScript
+*.html linguist-language=HTML
+*.sql linguist-language=SQL
+
+# Generated build output and dependencies should not affect language statistics.
+engine/build/** linguist-vendored
+web/node_modules/** linguist-vendored
+web/server.js linguist-generated
+web/public/app.js linguist-generated
