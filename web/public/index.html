@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Judge</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+    h1 {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 1rem 0 0.4rem;
+    }
+    select, textarea, button {
+      font-size: 0.95rem;
+    }
+    select {
+      padding: 0.45rem 0.6rem;
+      min-width: 280px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 0.9rem;
+      padding: 0.55rem 1.2rem;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+    }
+    #status {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      white-space: pre-wrap;
+    }
+    #compiler-output {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      background: #111827;
+      color: #f3f4f6;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+    }
+  </style>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <h1>Online Judge</h1>
+
+  <label for="problem">Problem</label>
+  <select id="problem"></select>
+
+  <label for="source">C++20 Source Code</label>
+  <textarea id="source">#include &lt;iostream&gt;
+int main(){ long long a,b; std::cin&gt;&gt;a&gt;&gt;b; std::cout&lt;&lt;a+b&lt;&lt;"\n"; }</textarea>
+
+  <div>
+    <button id="submit" type="button">Submit</button>
+  </div>
+
+  <div id="status">
+    <div id="verdict">Ready.</div>
+    <div id="metrics"></div>
+    <pre id="compiler-output" hidden></pre>
+  </div>
+</body>
+</html>
