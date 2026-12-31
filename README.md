@@ -27,46 +27,8 @@ Codeforces, LeetCode, etc.
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph Client["🌐 Browser (client)"]
-        UI["index.html + app.js<br/>prefilled C++ template"]
-    end
+<img width="2940" height="2148" alt="arch" src="https://github.com/user-attachments/assets/b5a03c9f-c66d-4b0c-90f5-b1e848c84f99" />
 
-    subgraph WebNode["🟢 Web server — Node.js (uid 1000)"]
-        API["Express server.js<br/>GET /api/problems<br/>POST /api/submissions<br/>GET /api/submissions/:id"]
-    end
-
-    subgraph DBNode["🐘 PostgreSQL 18"]
-        Tables[("problems<br/>test_cases<br/>submissions<br/>(verdict_status enum)")]
-    end
-
-    subgraph WorkerNode["⚙️ oj_engine — C++20 worker pool (root, 10 × jthread)"]
-        Claim["claim job<br/>FOR UPDATE SKIP LOCKED"]
-        Comp["g++ -O2 -std=c++20<br/>timeout 10s (host, outside sandbox)"]
-        Run["run_in_sandbox()<br/>one sandbox per test case"]
-    end
-
-    subgraph SB["🔒 Sandbox (per submission)"]
-        CG["cgroup2<br/>memory.max 32MB · swap 0<br/>pids.max 16 · cpu 1 core"]
-        NS["namespaces<br/>PID · MNT · NET · UTS · IPC"]
-        FS["tmpfs root + pivot_root<br/>RO bind /lib /lib64 /usr<br/>rw bind /app"]
-        SC["seccomp-BPF<br/>allowlist · KILL_PROCESS default"]
-    end
-
-    UI -->|"GET /api/problems"| API
-    UI -->|"POST /api/submissions"| API
-    API -->|"SELECT problems / test_cases"| Tables
-    API -->|"INSERT status=PENDING"| Tables
-    Claim -->|"claim → RUNNING<br/>then UPDATE verdict"| Tables
-    Claim --> Comp
-    Comp --> Run
-    Run --> CG
-    Run --> NS
-    Run --> FS
-    Run --> SC
-    UI -.->|"poll every 300ms<br/>GET /api/submissions/:id"| API
-```
 ---
 
 ## Sandbox Internals
